@@ -1,0 +1,10 @@
+﻿COMMAND, "Vision_Inspect", "RESULT"
+; 部品有無・外観テンプレート比較・差分検査サンプル
+,PARAM, IMG_DIR, Text, "テスト画像フォルダ", "FILE:.\TestImages"
+,SEQUENCE, 010, Cam_Open, "$IMG_DIR$", "640x480", "Cam_Inspect"
+,SEQUENCE, 020, Cam_SetROI, "ROI_MAIN", "0.15,0.15,0.70,0.70"
+,SEQUENCE, 030, Cam_Capture, "FRAME_1"
+,SEQUENCE, 040, Vis_CheckPresence, "ROI_MAIN", ".\TestImages\01_ok.png", "0.80"
+,SEQUENCE, 050, Cam_PasteToCell, "G10:K20", "ANNOTATED", "FIT"
+,SEQUENCE, 060, Cam_Close
+,SEQUENCE, 070, Exit
