@@ -11,7 +11,7 @@
 [![Excel](https://img.shields.io/badge/Excel-2016%20%2F%202019%20%2F%202021%20%2F%20M365-green.svg)](https://www.microsoft.com/excel)
 [![Framework](https://img.shields.io/badge/.NET%20Framework-4.8-purple.svg)](https://dotnet.microsoft.com/)
 [![Architecture](https://img.shields.io/badge/Architecture-VisionAddIn%20Addon-orange.svg)]()
-[![Status](https://img.shields.io/badge/Status-Planned%20(Phase%201)-yellow.svg)]()
+[![Status](https://img.shields.io/badge/Status-Active%20(v0.9.7)-brightgreen.svg)]()
 
 ## 📖 概要
 
@@ -21,8 +21,8 @@
 
 > [!NOTE]
 > **公開ステータスおよび利用前提**  
-> 本アドオンは現在設計・開発中（Phase 1 / MVP 予定）の公開予定製品です。  
-> [VisionAddIn 本体](https://github.com/Monaca-App/VisionAddIn) 上で動作する選択購入型アドオン（対応ライセンスファイル：`VisionAddIn_Inspect.License`、ライセンス未配置時は 10 分間の期間限定試用モードで動作予定）として提供されます。詳細マニュアルは **[Inspect 取扱説明書](./Manual/Inspect/Inspect取扱説明書.Md)** 、システム設計仕様は **VisionAddIn設計仕様書.md** をご参照ください。
+> 本アドオンは実装完了済み（Active / v0.9.7）の選択購入型アドオンです。  
+> [VisionAddIn 本体](https://github.com/Monaca-App/VisionAddIn) 上で動作します（対応ライセンスファイル：`VisionAddIn_Inspect.License`、ライセンス未配置時は 10 分間の期間限定試用モードで動作）。詳細マニュアルは **[Inspect 取扱説明書](./Manual/Inspect/Inspect取扱説明書.Md)** 、システム設計仕様は **VisionAddIn設計仕様書.md** をご参照ください。
 
 ---
 
@@ -32,8 +32,8 @@
    * 良品テンプレート画像との正規化相互相関（`TM_CCOEFF_NORMED`）スコア（0.0〜1.0）およびエッジ密度を算出し、しきい値以上で `OK`、未満で `NG` を返却します。
 2. **良品マスター差分比較による欠損・異物・位置ズレ検出（`Vis_DiffCheck`）**
    * マスター画像と現在フレームの輝度正規化差分を算出し、変化画素面積比が許容値を超えた場合に `NG` として自動検出します。
-3. **x86 / x64 両対応 `OpenCvSharp4` をアドオン内へ完全隔離同梱**
-   * Excel 32bit / 64bit の双方で動作するネイティブランタイムを本アドオン内へ完結同梱し、他アドインへの依存影響を与えません。
+3. **`OpenCvSharp4` 動的解決 ＋ 純 C# 内蔵フォールバック（`AppearanceInspector`）**
+   * `ExternalVisionSdkResolver` により実行環境に配置された `OpenCvSharp4` を動的解決してテンプレートマッチングを実行でき、外部 SDK 未配置環境でも内蔵の純 C# グレースケール NCC / 輝度差分エンジン（`AppearanceInspector`）へ自動フォールバックして動作します。
 
 ---
 
@@ -53,8 +53,8 @@
 | **OS** | Windows 10 / Windows 11 (64bit / 32bit) |
 | **対応 Excel** | Microsoft Excel 2016 / 2019 / 2021 / Microsoft 365 (デスクトップ版 32bit / 64bit) |
 | **必須本体** | [VisionAddIn](https://github.com/Monaca-App/VisionAddIn) |
-| **同梱エンジン** | `OpenCvSharp4`（x86 / x64 同梱・別途インストール不要） |
-| **対応ライセンス** | `VisionAddIn_Inspect.License`（未配置時は 10 分間試用モード予定） |
+| **使用エンジン** | `OpenCvSharp4`（`ExternalVisionSdkResolver` による動的解決）＋ 内蔵 NCC / 差分フォールバック（`AppearanceInspector`） |
+| **対応ライセンス** | `VisionAddIn_Inspect.License`（未配置時は 10 分間試用モード対応） |
 
 ---
 
