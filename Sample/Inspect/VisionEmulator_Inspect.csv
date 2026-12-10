@@ -1,0 +1,22 @@
+; ==============================================================================
+; Vision Macro Script: VisionEmulator_Inspect
+; 目的: VisionEmulator 仮想基板カメラ (Port 18102) と連携した部品有無・外観差分検査サンプル
+; 生成AI: Antigravity
+; ==============================================================================
+
+COMMAND, "VisionEmulator_Inspect", "RESULT"
+; VisionEmulator 連携 部品有無(NCC)＋外観差分(DiffCheck)サンプル
+,PARAM, CAM_URL, Text, "仮想カメラURL", "http://127.0.0.1:18102/snapshot.png"
+,PARAM, PRESENCE_TH, Text, "一致しきい値", "0.80"
+,PARAM, MAX_DIFF_PCT, Text, "許容差分率(%)", "3.0"
+
+,SEQUENCE, 010, Cam_Open, "$CAM_URL$", "640x480", "Vision_Inspect_Cam"
+,SEQUENCE, 020, Cam_SetROI, "ROI_CONN", "0.20,0.30,0.25,0.25"
+,SEQUENCE, 025, Cam_SetROI, "ROI_AREA", "0.10,0.10,0.80,0.80"
+,SEQUENCE, 030, Cam_CaptureRef, "REF_GOOD"
+,SEQUENCE, 035, Cam_Capture, "FRAME_1"
+,SEQUENCE, 040, Vis_CheckPresence, "ROI_CONN", "", "$PRESENCE_TH$"
+,SEQUENCE, 045, Vis_DiffCheck, "ROI_AREA", "", "$MAX_DIFF_PCT$"
+,SEQUENCE, 050, Cam_PasteToCell, "G10:K20", "ANNOTATED", "FIT"
+,SEQUENCE, 060, Cam_Close
+,SEQUENCE, 070, Exit

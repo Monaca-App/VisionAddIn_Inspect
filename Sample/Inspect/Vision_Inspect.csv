@@ -1,6 +1,12 @@
-ï»¿COMMAND, "Vision_Inspect", "RESULT"
-; éƒ¨å“æœ‰ç„¡ãƒ»å¤–è¦³ãƒ†ãƒ³ãƒ—ãƒ¬ãƒ¼ãƒˆæ¯”è¼ƒãƒ»å·®åˆ†æ¤œæŸ»ã‚µãƒ³ãƒ—ãƒ«
-,PARAM, IMG_DIR, Text, "ãƒ†ã‚¹ãƒˆç”»åƒãƒ•ã‚©ãƒ«ãƒ€", "FILE:.\TestImages"
+; ==============================================================================
+; Vision Macro Script: Vision_Inspect
+; ¶¬AI: Antigravity (Gemini 4 Carbon (Medium))
+; ==============================================================================
+
+COMMAND, "Vision_Inspect", "RESULT"
+; •”•i—L–³EŠOŠÏƒeƒ“ƒvƒŒ[ƒg”äŠrE·•ªŒŸ¸ƒTƒ“ƒvƒ‹
+,PARAM, IMG_DIR, Text, "ƒeƒXƒg‰æ‘œƒtƒHƒ‹ƒ_", "FILE:.\TestImages"
+
 ,SEQUENCE, 010, Cam_Open, "$IMG_DIR$", "640x480", "Cam_Inspect"
 ,SEQUENCE, 020, Cam_SetROI, "ROI_MAIN", "0.15,0.15,0.70,0.70"
 ,SEQUENCE, 030, Cam_Capture, "FRAME_1"
